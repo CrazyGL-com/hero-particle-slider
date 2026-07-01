@@ -1,0 +1,225 @@
+crazygl-hero[data-crazygl="particle-slider"] {
+	--cps-font: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+	canvas.cps-canvas {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		display: block;
+	}
+
+	/* The content layer hosts the deck; let it span the full inner column. */
+	crazygl-content {
+		position: absolute;
+		inset: 0;
+		display: block;
+		pointer-events: none; /* particles still get the pointer; re-enable on interactive bits */
+		z-index: 1;
+	}
+
+	cps-deck {
+		position: absolute;
+		/* extra bottom room so centred / bottom layouts clear the nav chrome */
+		inset: clamp(1.25rem, 5vh, 3.5rem) clamp(1.5rem, 6vw, 5rem) clamp(4.5rem, 12vh, 6.5rem);
+		display: block;
+	}
+
+	cps-textblock {
+		position: absolute;
+		display: flex;
+		flex-direction: column;
+		gap: 1.1rem;
+		max-width: min(34rem, 80%);
+		color: #fff;
+		will-change: transform, opacity, filter, clip-path;
+
+		cps-eyebrow {
+			font-family: var(--cps-font);
+			font-size: 0.72rem;
+			letter-spacing: 0.28em;
+			font-weight: 600;
+			color: color-mix(in srgb, #ffffff 62%, transparent);
+			text-transform: uppercase;
+		}
+		h1 {
+			font-family: var(--cps-font);
+			font-weight: 800;
+			font-size: clamp(2rem, 4.6vw, 3.85rem);
+			line-height: 1.04;
+			letter-spacing: -0.02em;
+			margin: 0;
+			text-wrap: balance;
+			text-shadow: 0 2px 40px rgba(0, 0, 0, 0.55);
+		}
+		p {
+			font-family: var(--cps-font);
+			font-size: clamp(0.98rem, 1.4vw, 1.18rem);
+			line-height: 1.55;
+			margin: 0;
+			color: color-mix(in srgb, #ffffff 78%, transparent);
+			max-width: 32rem;
+			text-shadow: 0 2px 28px rgba(0, 0, 0, 0.5);
+		}
+	}
+
+	.cps-cta {
+		pointer-events: auto;
+		align-self: flex-start;
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		margin-top: 0.4rem;
+		padding: 0.7rem 1.25rem;
+		font-family: var(--cps-font);
+		font-size: 0.92rem;
+		font-weight: 600;
+		color: #06080f;
+		background: #fff;
+		border-radius: 999px;
+		text-decoration: none;
+		transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+		box-shadow: 0 8px 30px -8px rgba(150, 190, 255, 0.6);
+
+		svg { transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1); }
+		&:hover { transform: translateY(-1px); box-shadow: 0 12px 36px -8px rgba(150, 190, 255, 0.8); }
+		&:hover svg { transform: translateX(3px); }
+	}
+
+	/* ── Layouts ─────────────────────────────────────────────────────────── */
+	/* data-layout lives on each TEXTBLOCK (not the deck) so an outgoing slide
+	   keeps ITS OWN layout while it animates out, instead of snapping to the
+	   incoming slide's position. Centring uses `transform` (NOT `translate`) so
+	   it composes with the transition keyframes, which animate the individual
+	   `translate`/`scale` properties. */
+	cps-textblock[data-layout="text-left"]    { left: 0;   top: 50%; transform-origin: left center; transform: translateY(-50%); }
+	cps-textblock[data-layout="text-right"]   { right: 0;  top: 50%; transform-origin: right center; transform: translateY(-50%); text-align: left; align-items: flex-start; }
+	cps-textblock[data-layout="centered"]     { left: 50%; top: 50%; transform-origin: center; transform: translate(-50%, -50%); text-align: center; align-items: center; max-width: min(42rem, 86%);
+		p { margin-inline: auto; } .cps-cta { align-self: center; } }
+	cps-textblock[data-layout="bottom-left"]  { left: 0;   bottom: 0; transform-origin: left bottom; }
+	cps-textblock[data-layout="bottom-center"] { left: 50%; bottom: 0; transform-origin: center bottom; transform: translateX(-50%); text-align: center; align-items: center; max-width: min(40rem, 88%);
+		p { margin-inline: auto; } .cps-cta { align-self: center; } }
+	cps-textblock[data-layout="diagonal"]     { left: 2%; top: 28%; transform-origin: left top; max-width: min(32rem, 78%); }
+
+	/* ── Text transitions — enter (in) + exit (out) ──────────────────────── */
+	cps-textblock[data-state="in"]  { animation-duration: 0.78s; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); animation-fill-mode: both; }
+	cps-textblock[data-state="out"] { animation-duration: 0.55s; animation-timing-function: cubic-bezier(0.55, 0, 0.7, 0.2); animation-fill-mode: forwards; }
+
+	cps-textblock[data-transition="fade"][data-state="in"]  { animation-name: cps-fade-in; }
+	cps-textblock[data-transition="fade"][data-state="out"] { animation-name: cps-fade-out; }
+	cps-textblock[data-transition="zoom"][data-state="in"]  { animation-name: cps-zoom-in; }
+	cps-textblock[data-transition="zoom"][data-state="out"] { animation-name: cps-zoom-out; }
+	cps-textblock[data-transition="move-up"][data-state="in"]  { animation-name: cps-up-in; }
+	cps-textblock[data-transition="move-up"][data-state="out"] { animation-name: cps-up-out; }
+	cps-textblock[data-transition="slide-down"][data-state="in"]  { animation-name: cps-down-in; }
+	cps-textblock[data-transition="slide-down"][data-state="out"] { animation-name: cps-down-out; }
+	cps-textblock[data-transition="swish"][data-state="in"]  { animation-name: cps-swish-in; }
+	cps-textblock[data-transition="swish"][data-state="out"] { animation-name: cps-swish-out; }
+	cps-textblock[data-transition="blur"][data-state="in"]  { animation-name: cps-blur-in; }
+	cps-textblock[data-transition="blur"][data-state="out"] { animation-name: cps-blur-out; }
+	cps-textblock[data-transition="clip"][data-state="in"]  { animation-name: cps-clip-in; }
+	cps-textblock[data-transition="clip"][data-state="out"] { animation-name: cps-clip-out; }
+
+	/* subtle child stagger layered on top of the block transition (enter only) */
+	cps-textblock[data-state="in"] {
+		cps-eyebrow { animation: cps-child 0.7s both; animation-delay: 0.02s; }
+		h1 { animation: cps-child 0.7s both; animation-delay: 0.09s; }
+		p  { animation: cps-child 0.72s both; animation-delay: 0.17s; }
+		.cps-cta { animation: cps-child 0.72s both; animation-delay: 0.24s; }
+	}
+
+	/* ── Navigation ──────────────────────────────────────────────────────── */
+	cps-nav {
+		position: absolute;
+		left: 50%;
+		bottom: clamp(1.1rem, 3.2vh, 2rem);
+		transform: translateX(-50%);
+		display: flex;
+		align-items: center;
+		gap: 0.85rem;
+		z-index: 2;
+		pointer-events: auto;
+	}
+	cps-dots { display: flex; align-items: center; gap: 0.5rem; }
+	.cps-dot {
+		position: relative;
+		width: 26px; height: 6px;
+		padding: 0;
+		border: 0;
+		border-radius: 999px;
+		background: color-mix(in srgb, #ffffff 18%, transparent);
+		cursor: pointer;
+		overflow: hidden;
+		transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s ease;
+
+		i {
+			position: absolute;
+			inset: 0;
+			width: 0;
+			border-radius: inherit;
+			background: #fff;
+			display: block;
+		}
+		&[data-active="true"] {
+			width: 46px;
+			background: color-mix(in srgb, #ffffff 26%, transparent);
+			i { animation: cps-fill var(--cps-fill, 0s) linear forwards; }
+		}
+	}
+
+	/* Dot-style variants ("bars" is the base above; "hidden" is dropped in JS). */
+	cps-nav[data-dot-style="dots"] .cps-dot {
+		width: 7px; height: 7px; border-radius: 50%; overflow: visible;
+		i { display: none; }
+		&[data-active="true"] { width: 9px; height: 9px; background: #fff; box-shadow: 0 0 12px -2px rgba(255, 255, 255, 0.8); }
+	}
+	cps-nav[data-dot-style="lines"] .cps-dot {
+		width: 26px; height: 2px; border-radius: 2px;
+		i { display: none; }
+		&[data-active="true"] { width: 40px; background: #fff; }
+	}
+
+	/* ── Responsive ──────────────────────────────────────────────────────── */
+	@media (max-width: 820px) {
+		cps-deck { inset: auto 1.25rem clamp(4.5rem, 16vh, 6.5rem) 1.25rem; top: auto; height: auto; }
+		/* All layouts collapse to bottom-left; keep blocks ABSOLUTE (overlapping)
+		   so the outgoing + incoming slide crossfade cleanly instead of stacking. */
+		cps-deck cps-textblock {
+			left: 0 !important; right: auto !important; top: auto !important; bottom: 0 !important;
+			transform: none !important;
+			max-width: 100% !important;
+			text-align: left !important;
+			align-items: flex-start !important;
+			p { margin-inline: 0 !important; }
+			.cps-cta { align-self: flex-start !important; }
+		}
+		cps-deck cps-textblock h1 { font-size: clamp(1.8rem, 7vw, 2.6rem); }
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		cps-textblock[data-state="in"], cps-textblock[data-state="out"],
+		cps-textblock[data-state="in"] cps-eyebrow, cps-textblock[data-state="in"] h1,
+		cps-textblock[data-state="in"] p, cps-textblock[data-state="in"] .cps-cta {
+			animation: cps-fade-in 0.3s both !important;
+		}
+		.cps-dot[data-active="true"] i { animation: none; }
+	}
+}
+
+/* keyframes (global — animation names are hero-prefixed so they don't clash) */
+@keyframes cps-fade-in  { from { opacity: 0; } to { opacity: 1; } }
+@keyframes cps-fade-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes cps-zoom-in  { from { opacity: 0; scale: 0.9; } to { opacity: 1; scale: 1; } }
+@keyframes cps-zoom-out { from { opacity: 1; scale: 1; } to { opacity: 0; scale: 1.05; } }
+@keyframes cps-up-in    { from { opacity: 0; translate: 0 46px; } to { opacity: 1; translate: 0 0; } }
+@keyframes cps-up-out   { from { opacity: 1; translate: 0 0; } to { opacity: 0; translate: 0 -46px; } }
+@keyframes cps-down-in  { from { opacity: 0; translate: 0 -52px; } to { opacity: 1; translate: 0 0; } }
+@keyframes cps-down-out { from { opacity: 1; translate: 0 0; } to { opacity: 0; translate: 0 30px; } }
+@keyframes cps-swish-in  { from { opacity: 0; translate: 80px 0; filter: blur(9px); } to { opacity: 1; translate: 0 0; filter: blur(0); } }
+@keyframes cps-swish-out { from { opacity: 1; translate: 0 0; filter: blur(0); } to { opacity: 0; translate: -80px 0; filter: blur(9px); } }
+@keyframes cps-blur-in  { from { opacity: 0; filter: blur(16px); } to { opacity: 1; filter: blur(0); } }
+@keyframes cps-blur-out { from { opacity: 1; filter: blur(0); } to { opacity: 0; filter: blur(16px); } }
+@keyframes cps-clip-in  { from { opacity: 1; clip-path: inset(0 100% 0 0); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
+@keyframes cps-clip-out { from { opacity: 1; clip-path: inset(0 0 0 0); } to { opacity: 1; clip-path: inset(0 0 0 100%); } }
+@keyframes cps-child { from { opacity: 0; translate: 0 14px; } to { opacity: 1; translate: 0 0; } }
+@keyframes cps-fill  { from { width: 0; } to { width: 100%; } }

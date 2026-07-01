@@ -1,0 +1,65 @@
+{
+	"name": "@crazygl/hero-particle-slider",
+	"version": "0.1.1",
+	"description": "Particle Slider — A cinematic auto-playing slider built on one shared particle engine. Each slide picks a visualization — magnetic sphere, spiral galaxy, liquid wave field, vortex portal, image-to-particle, particle… A customizable CrazyGL animated hero section — WebGL, React, drop-in.",
+	"type": "module",
+	"main": "./dist/index.js",
+	"module": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"import": "./dist/index.js"
+		},
+		"./metadata.json": "./metadata.json",
+		"./style.css": "./style.css"
+	},
+	"files": [
+		"dist",
+		"metadata.json",
+		"style.css",
+		"LICENSE"
+	],
+	"dependencies": {
+		"@crazygl/core": "^0.1.1"
+	},
+	"peerDependencies": {
+		"react": ">=18"
+	},
+	"keywords": [
+		"particles",
+		"slider",
+		"webgl",
+		"morph",
+		"interactive",
+		"premium",
+		"dark",
+		"carousel",
+		"pointer",
+		"particle-slider",
+		"crazygl",
+		"hero",
+		"hero-section",
+		"react",
+		"animation",
+		"ui",
+		"landing-page",
+		"frontend",
+		"component",
+		"canvas",
+		"three"
+	],
+	"license": "Apache-2.0",
+	"author": "ybouane",
+	"homepage": "https://crazygl.com/hero/particle-slider",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/crazygl-com/hero-particle-slider.git"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"bugs": {
+		"url": "https://github.com/crazygl-com/hero-particle-slider/issues"
+	}
+}
